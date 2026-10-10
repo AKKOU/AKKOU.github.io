@@ -1,31 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="12;url=https://akkkou.com">
-    <link rel="stylesheet" href="cool/cool_style.css">
-    <title>AKOU'S Personal Website</title>
+    <title>Vegetables</title>
+    <style>
+        /* CSS Variables based on specifications */
+        :root {
+            --primary-color: #778A50;
+            --background-color: #EDF2C5;
+            --content-text-color: #7D7D7D;
+            --content-bg-color: #F7FBDA;
+            --font-family: 'Noto Sans', sans-serif;
+            
+            --h1-font-size: 44px;
+            --h1-line-height: normal;
+            
+            --h2-font-size: 16px;
+            --h2-line-height: 24px;
+            
+            --text1-font-size: 14px;
+            --text1-line-height: normal;
+            
+            --text2-font-size: 12px;
+            --text2-line-height: 18px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&display=swap');
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--content-text-color);
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px; 
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: var(--h1-font-size);
+            line-height: var(--h1-line-height);
+            margin: 0;
+            font-weight: 900; 
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-icons span {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .auth-buttons button {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            font-family: var(--font-family);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav li {
+            padding: 15px 30px;
+        }
+        
+        nav li:first-child {
+            padding-left: 20px;
+        }
+
+        nav a {
+            color: #EDF2C5;
+            text-decoration: none;
+            font-size: var(--h2-font-size);
+            font-weight: 700;
+        }
+
+        /* Hero Image */
+        .hero-section {
+            width: 100%;
+            margin-top: 20px; 
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Main Content Grid */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            flex-grow: 1;
+        }
+        
+        .vegetables-section,
+        .contact-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            background-color: var(--primary-color);
+            color: #EDF2C5;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: #EDF2C5;
+            font-size: var(--h2-font-size);
+            line-height: var(--h2-line-height);
+            font-weight: 700;
+        }
+
+        /* Vegetables Section */
+        .vegetable-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            /* 讓左側圖片區塊也能隨著整體高度延展 */
+            flex-grow: 1; 
+        }
+
+        .vegetable-gallery img {
+            width: 100%;
+            /* 強制圖片填滿可用高度，並保持比例裁切，確保底部對齊 */
+            height: 100%; 
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background-color: var(--content-bg-color);
+            padding: 30px;
+            box-sizing: border-box;
+            /* 讓左右高度均分延展 */
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            /* 使用 space-between 將頂部文字與底部資訊推開，消除視覺空白 */
+            justify-content: space-between; 
+        }
+
+        .contact-top p {
+            font-size: var(--text1-font-size);
+            line-height: var(--text1-line-height);
+            color: var(--content-text-color);
+            margin: 0;
+        }
+        
+        .contact-divider {
+            border-top: 1px solid var(--content-text-color);
+            margin: 0 0 15px 0;
+        }
+
+        .contact-info {
+            font-size: var(--text2-font-size);
+            line-height: var(--text2-line-height);
+            color: var(--content-text-color);
+        }
+        
+        .contact-info p {
+             font-size: var(--text2-font-size);
+             line-height: var(--text2-line-height);
+             margin: 0 0 5px 0;
+        }
+        
+        .contact-info p:last-child {
+             margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #EDF2C5;
+            text-align: center;
+            padding: 15px 0;
+            font-size: var(--text2-font-size);
+            margin-top: auto;
+        }
+    </style>
 </head>
-<body style="background-color: #222;">
-    <div class="center" style="padding-top: 0px;">
-        <img class="BigTitle" style="width: 40%;background-color: crimson;padding: 10px;border-radius: 0 0 16px 16px;" src="image/logo1.png"><br>
-        <b style="font-size: 7rem;">新網站上線</b>
-        <br>
-        <b>網站搬家了，全新網址</b>
-        <p><a href="https://akkkou.com">akkkou.com</a></p>
-        <p style="font-size: 50%;" id="count">即將在 10 秒後傳送到全新頁面</p>
-        <button class="btn" onclick="window.open('https://akkkou.com','_self')">或是馬上過去</button>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vegetables</h1>
+            <div class="header-actions">
+                <div class="social-icons">
+                    <span>f</span>
+                    <span>i</span>
+                </div>
+                <div class="auth-buttons">
+                    <button>LOGIN</button>
+                    <button>JOIN</button>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Vegetables</a></li>
+                <li><a href="#">Online</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-section">
+            <img src="assets/hero-lemons.jpg" alt="Yellow squashes and lemons">
+        </div>
+
+        <main>
+            <section class="vegetables-section">
+                <div class="section-header">
+                    <h2>Vegetables</h2>
+                </div>
+                <div class="vegetable-gallery">
+                    <img src="assets/carrots.jpg" alt="Carrots">
+                    <img src="assets/corn.jpg" alt="Corn">
+                    <img src="assets/peppers.jpg" alt="Yellow Peppers">
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <div class="section-header">
+                    <h2>Contact</h2>
+                </div>
+                <div class="contact-content">
+                    <!-- 新增的包裹器讓 space-between 發揮作用 -->
+                    <div class="contact-top">
+                        <p>For any questions or suggestions about Vegetables, Vegetables Club or your online order you can contact Vegetables Customer Service by phone, email or post and we'll be happy to help.</p>
+                    </div>
+                    <div class="contact-bottom">
+                        <div class="contact-divider"></div>
+                        <div class="contact-info">
+                            <p>E-mail : Vegetables@aaabbccc.com</p>
+                            <p>PHONE : +886-123-456-789</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Copyrights 2017 Vegetables cise / Design by Vegetables
+        </footer>
     </div>
 </body>
-
-<script>
-    var x = 10;
-    setInterval(function(){
-        if(x>=0){
-            document.getElementById('count').innerText = `即將在 ${x} 秒後傳送到全新頁面`;
-            x -= 1;
-        }
-    },1000);
-</script>
 </html>
